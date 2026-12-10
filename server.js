@@ -1,9 +1,21 @@
-const http = require('http');
+const express = require('express');
+const app = express();
 
-const server = http.createServer((req,res) => {
-    res.writeHead(200,{'Content-Type':'text/html'});
-    res.end('<h1>Hello world</h1>');
+// Middleware
+app.use(express.json());
+
+// Temporary student data
+let students = [
+  { id: 1, name: "Naman", course: "Aiml" },
+  { id: 2, name: "Nitin", course: "Elce" },
+  { id: 3, name: "Manan", course: "CSE" }
+];
+
+// 1. GET - Fetch all students
+app.get('/students', (req, res) => {
+  res.json(students);
 });
-server.listen(3000,()=> {
-    console.log('Server is running on port 3000');
+
+app.listen(3000, () => {
+  console.log("Server running on port 3000");
 });
